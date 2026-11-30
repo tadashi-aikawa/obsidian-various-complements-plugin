@@ -2,3 +2,5 @@ allowBuilds:
   esbuild: true
   svelte-preprocess: true
   unrs-resolver: true
+overrides:
+  obsidian>moment: 2.31.0
