@@ -1,6 +1,11 @@
 allowBuilds:
+  '@parcel/watcher': false
   esbuild: true
   svelte-preprocess: true
   unrs-resolver: true
 overrides:
   obsidian>moment: 2.31.0
+  '@jest/reporters@30>glob': ^14.0.6
+  jest-config@30>glob: ^14.0.6
+  jest-runtime@30>glob: ^14.0.6
+  test-exclude@7>glob: ^14.0.6
