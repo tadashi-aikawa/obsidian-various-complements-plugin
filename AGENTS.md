@@ -24,7 +24,9 @@
 - File names: `kebab-case.ts`; tests as `name.test.ts` colocated with the unit under test.
 
 ## Testing Guidelines
-- Framework: Jest via `esbuild-jest` transform.
+- Framework: Jest with `jest-esbuild-transformer.js` for TypeScript transforms.
+- The esbuild transformer leaves Jest calls in source order and rejects `jest.mock()`, `jest.unmock()`, `jest.deepUnmock()`, `jest.enableAutomock()`, and `jest.disableAutomock()`.
+- Use `jest.doMock()` and `jest.dontMock()` before `require()` in place of `jest.mock()` and `jest.unmock()`, respectively. Use `automock` in the Jest configuration in place of `jest.enableAutomock()` and `jest.disableAutomock()`.
 - Location: colocated `*.test.ts` near sources.
 - Coverage: `pnpm test` generates coverage; keep or improve existing coverage.
 - Test style: small, focused cases; prefer deterministic inputs; mock Obsidian APIs as needed.

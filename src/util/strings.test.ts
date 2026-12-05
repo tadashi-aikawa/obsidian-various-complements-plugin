@@ -10,8 +10,7 @@ import {
   excludeSpace,
   findCommonPrefix,
   type FuzzyResult,
-  // Avoid https://github.com/aelbore/esbuild-jest/issues/57
-  isEOTinCodeBlock as isEOTinCodeBlock_,
+  isEOTinCodeBlock,
   isInsideInlineCode,
   isInternalLink,
   joinNumberWithSymbol,
@@ -524,7 +523,7 @@ describe.each<{ _description: string; text: string; expected: boolean }>([
   },
 ])("isEOTinCodeBlock", ({ text, expected }) => {
   test(`isEOTinCodeBlock should return ${expected} for text ending ${expected ? "inside" : "outside"} code block`, () => {
-    expect(isEOTinCodeBlock_(text)).toBe(expected);
+    expect(isEOTinCodeBlock(text)).toBe(expected);
   });
 });
 

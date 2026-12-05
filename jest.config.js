@@ -1,5 +1,5 @@
 module.exports = {
   "transform": {
-    "^.+\\.tsx?$": "esbuild-jest"
+    "^.+\\.tsx?$": "<rootDir>/jest-esbuild-transformer.js"
   }
 }
