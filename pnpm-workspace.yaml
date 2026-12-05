@@ -8,3 +8,4 @@ overrides:
   jest-config@30>glob: ^14.0.6
   jest-runtime@30>glob: ^14.0.6
   test-exclude@7>glob: ^14.0.6
+  test-exclude@7>minimatch: ^11.0.10
