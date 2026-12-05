@@ -1,43 +1,52 @@
-<!--suppress LabeledStatementJS -->
 <script lang="ts">
-  import ObsidianButton from "./ObsidianButton.svelte";
-  import { File } from "svelte-lucide-icons";
-  import ObsidianIconButton from "./ObsidianIconButton.svelte";
-  import type { CustomDictionaryWord } from "../../model/Word";
+  import { setIcon } from "obsidian";
   import { onMount } from "svelte";
+  import type { CustomDictionaryWord } from "../../model/Word";
+  import ObsidianButton from "./ObsidianButton.svelte";
+  import ObsidianIconButton from "./ObsidianIconButton.svelte";
 
   type Dictionary = {
     id: string;
     path: string;
   };
 
-  export let dictionaries: Dictionary[];
-  export let selectedDictionary: Dictionary;
-  export let inputWord: string = "";
-  export let useDisplayedWord = false;
-  export let displayedWord: string = "";
-  export let description: string = "";
-  export let aliases: string[] = [];
-  export let dividerForDisplay = "";
+  interface Props {
+    dictionaries: Dictionary[];
+    selectedDictionary: Dictionary;
+    inputWord?: string;
+    useDisplayedWord?: boolean;
+    displayedWord?: string;
+    description?: string;
+    aliases?: string[];
+    dividerForDisplay?: string;
+    onSubmit: (dictionaryPath: string, word: CustomDictionaryWord) => void;
+    onClickFileIcon: (dictionaryPath: string) => void;
+  }
 
-  export let onSubmit: (
-    dictionaryPath: string,
-    word: CustomDictionaryWord
-  ) => void;
-  export let onClickFileIcon: (dictionaryPath: string) => void;
+  let {
+    dictionaries,
+    selectedDictionary,
+    inputWord = "",
+    useDisplayedWord = false,
+    displayedWord = "",
+    description = "",
+    aliases = [],
+    dividerForDisplay = "",
+    onSubmit,
+    onClickFileIcon,
+  }: Props = $props();
 
-  let aliasesStr = aliases.join("\n");
-  let wordRef: HTMLElement | null = null;
-  let displayedWordRef: HTMLElement | null  = null;
+  let aliasesStr = $derived(aliases.join("\n"));
+  let wordRef: HTMLTextAreaElement;
+  let displayedWordRef = $state<HTMLTextAreaElement>();
+  let enableSubmit = $derived(inputWord.length > 0);
+  let firstWordTitle = $derived(useDisplayedWord ? "Inserted word" : "Word");
 
-  $: enableSubmit = inputWord.length > 0;
-  $: enableDisplayedWord = Boolean(dividerForDisplay);
-  $: firstWordTitle = useDisplayedWord ? "Inserted word" : "Word";
-  $: {
+  $effect(() => {
     if (useDisplayedWord) {
       displayedWordRef?.focus();
     }
-  }
+  });
 
   const handleSubmit = () => {
     onSubmit(selectedDictionary.path, {
@@ -51,7 +60,8 @@
   };
 
   onMount(() => {
-    setTimeout(() => wordRef?.focus(), 50);
+    const timer = setTimeout(() => wordRef.focus(), 50);
+    return () => clearTimeout(timer);
   });
 </script>
 
@@ -69,9 +79,9 @@
     </select>
     <ObsidianIconButton
       popup="Open the file"
-      on:click={() => onClickFileIcon(selectedDictionary.path)}
+      onclick={() => onClickFileIcon(selectedDictionary.path)}
     >
-      <File />
+      <span class="file-icon" {@attach (el) => setIcon(el, "file")}></span>
     </ObsidianIconButton>
   </div>
 
@@ -81,9 +91,9 @@
     style="width: 100%;"
     rows="3"
     bind:this={wordRef}
-  />
+  ></textarea>
 
-  {#if enableDisplayedWord}
+  {#if dividerForDisplay}
     <label>
       <input type="checkbox" bind:checked={useDisplayedWord} />
       Distinguish between display and insertion
@@ -97,21 +107,30 @@
       style="width: 100%;"
       rows="3"
       bind:this={displayedWordRef}
-    />
+    ></textarea>
   {/if}
 
   <h3>Description</h3>
   <input type="text" bind:value={description} style="width: 100%;" />
 
   <h3>Aliases (for each line)</h3>
-  <textarea bind:value={aliasesStr} style="width: 100%;" rows="3" />
+  <textarea bind:value={aliasesStr} style="width: 100%;" rows="3"></textarea>
 
   <div style="text-align: center; width: 100%; padding-top: 15px;">
-    <ObsidianButton disabled={!enableSubmit} on:click={handleSubmit}
+    <ObsidianButton disabled={!enableSubmit} onclick={handleSubmit}
       >Submit</ObsidianButton
     >
   </div>
 </div>
 
 <style>
+  .file-icon {
+    display: contents;
+  }
+  .file-icon :global(svg.svg-icon) {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+    color: inherit;
+  }
 </style>

@@ -5,7 +5,6 @@ import esbuildSvelte from "esbuild-svelte";
 import fs from "fs";
 import path from "path";
 import process from "process";
-import sveltePreprocess from "svelte-preprocess";
 
 const VAULT_DIR = "/Users/tadashi-aikawa/work/minerva";
 const FILES = ["main.js", "manifest.json", "styles.css"];
@@ -24,13 +23,13 @@ const context = await esbuild.context({
   plugins: [
     esbuildSvelte({
       compilerOptions: { css: "injected" },
-      preprocess: sveltePreprocess(),
     }),
   ],
   banner: {
     js: banner,
   },
   entryPoints: ["src/main.ts"],
+  conditions: prod ? ["module", "production"] : undefined,
   bundle: true,
   external: [
     "obsidian",

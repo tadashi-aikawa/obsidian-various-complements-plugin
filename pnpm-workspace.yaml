@@ -1,7 +1,6 @@
 allowBuilds:
   '@parcel/watcher': false
   esbuild: true
-  svelte-preprocess: true
   unrs-resolver: true
 overrides:
   obsidian>moment: 2.31.0

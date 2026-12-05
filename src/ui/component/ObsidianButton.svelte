@@ -1,20 +1,19 @@
 <script lang="ts">
-  import { createEventDispatcher } from "svelte";
+  import type { Snippet } from "svelte";
 
-  export let popup: string = "";
-  export let disabled = false;
-
-  const dispatcher = createEventDispatcher();
-  const handleClick = () => {
-    dispatcher("click");
-  };
+  let { popup = "", disabled = false, onclick, children }: {
+    popup?: string;
+    disabled?: boolean;
+    onclick: () => void;
+    children: Snippet;
+  } = $props();
 </script>
 
 <button
   aria-label={popup}
   class:mod-cta={!disabled}
   {disabled}
-  on:click={handleClick}
+  {onclick}
 >
-  <slot />
+  {@render children()}
 </button>

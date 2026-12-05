@@ -1,10 +1,11 @@
 import { App, Modal, Notice } from "obsidian";
+import { mount, unmount } from "svelte";
 import { AppHelper } from "../app-helper";
 import type { CustomDictionaryWord } from "../model/Word";
 import CustomDictionaryWordAdd from "./component/CustomDictionaryWordAdd.svelte";
 
 export class CustomDictionaryWordAddModal extends Modal {
-  component: CustomDictionaryWordAdd;
+  private readonly component;
 
   constructor(
     app: App,
@@ -19,7 +20,7 @@ export class CustomDictionaryWordAddModal extends Modal {
     const dictionaries = dictionaryPaths.map((x) => ({ id: x, path: x }));
 
     const { contentEl } = this;
-    this.component = new CustomDictionaryWordAdd({
+    this.component = mount(CustomDictionaryWordAdd, {
       target: contentEl,
       props: {
         dictionaries,
@@ -44,6 +45,6 @@ export class CustomDictionaryWordAddModal extends Modal {
 
   onClose() {
     super.onClose();
-    this.component.$destroy();
+    void unmount(this.component);
   }
 }
