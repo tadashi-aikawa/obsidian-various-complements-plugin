@@ -9,10 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          node-version: "24"
-      - run: npm i -g pnpm@11.5.2
+          install_args: node pnpm
       # conventionalcommits v10はrelease notesが空になるバグがあるため9.3.1に固定
       # https://github.com/semantic-release/release-notes-generator/issues/992
       - run: |

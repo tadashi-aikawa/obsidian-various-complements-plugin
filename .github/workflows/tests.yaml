@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/**/*"
+      - "mise.toml"
       - "src/*"
       - "src/**/*"
       - "*.js"
@@ -14,11 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-
-      - run: npm install -g pnpm
+          install_args: node pnpm
       - run: pnpm verify
